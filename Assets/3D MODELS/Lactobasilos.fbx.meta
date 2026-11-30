@@ -7,8 +7,8 @@ ModelImporter:
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: Bacilos
-    second: {fileID: 2800000, guid: 4f101e0036b22b74aab031f45648b8de, type: 3}
+      name: Lactobacilos
+    second: {fileID: 2800000, guid: 588274ca96757ea4284b52c9f07b81af, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
