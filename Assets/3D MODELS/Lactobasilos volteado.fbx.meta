@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 88b4cb44fcd9c3a4ca675adbe458682f
+guid: 5f875f7935aa326429f7fc62b861edc0
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
@@ -8,7 +8,7 @@ ModelImporter:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: Lactobacilos
-    second: {fileID: 2800000, guid: 588274ca96757ea4284b52c9f07b81af, type: 3}
+    second: {fileID: 2800000, guid: 933994e8a0f3c3b47babbe56ae057339, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
