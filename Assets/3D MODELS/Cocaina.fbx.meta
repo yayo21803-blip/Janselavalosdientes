@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: f9e30baaf17fa83499c398384ea9837b
+guid: ba5c08e9d973468479e0d436d9b747c6
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
@@ -8,7 +8,7 @@ ModelImporter:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
       name: Cocaina
-    second: {fileID: 2800000, guid: 75024fa73bf3f7346acd4b0ccf7f29a4, type: 3}
+    second: {fileID: 2800000, guid: c2bd3e1563297c34bb6b25511d1f2f95, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
