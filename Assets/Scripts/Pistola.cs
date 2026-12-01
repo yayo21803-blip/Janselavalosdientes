@@ -12,7 +12,9 @@ public class RaycastDestroy : MonoBehaviour
     [SerializeField] private LineRenderer lineRenderer;
     [SerializeField] private ParticleSystem burbujas;
     [SerializeField] private float duracionRayo = 0.5f;
-    [SerializeField] private float duracionBurbujas = 0.5f;
+
+    [Header("Sonido de burbujas")]
+    [SerializeField] private AudioSource sonidoBurbujas;
 
     private InputAction disparar;
     private float tiempoRestante = 0f;
@@ -20,6 +22,10 @@ public class RaycastDestroy : MonoBehaviour
     void Awake()
     {
         burbujas.Stop();
+
+        sonidoBurbujas.Stop();
+        sonidoBurbujas.loop = true;
+
         disparar = new InputAction(type: InputActionType.Button);
 
         disparar.AddBinding("<Mouse>/leftButton");
@@ -34,6 +40,8 @@ public class RaycastDestroy : MonoBehaviour
     void OnDisable()
     {
         disparar.Disable();
+        burbujas.Stop();
+        sonidoBurbujas.Stop();
     }
 
     void OnDestroy()
@@ -45,7 +53,38 @@ public class RaycastDestroy : MonoBehaviour
     {
         if (disparar.WasPressedThisFrame())
         {
+            burbujas.transform.position = puntoDisparo.position;
+            burbujas.transform.rotation = puntoDisparo.rotation;
+
+            burbujas.Play();
+        }
+
+        // Mantener las burbujas activas mientras se dispara
+        if (disparar.IsPressed())
+        {
+            burbujas.transform.position = puntoDisparo.position;
+            burbujas.transform.rotation = puntoDisparo.rotation;
+
+            if (!burbujas.isPlaying)
+                burbujas.Play();
+
+            // Sonido continuo
+            if (!sonidoBurbujas.isPlaying)
+                sonidoBurbujas.Play();
+
             DispararRaycast();
+        }
+        else
+        {
+            // Detener burbujas y sonido al soltar
+            if (burbujas.isPlaying)
+                burbujas.Stop(
+                    true,
+                    ParticleSystemStopBehavior.StopEmitting
+                );
+
+            if (sonidoBurbujas.isPlaying)
+                sonidoBurbujas.Stop();
         }
 
         // Mantener visible el rayo durante un tiempo
@@ -84,21 +123,6 @@ public class RaycastDestroy : MonoBehaviour
         lineRenderer.SetPosition(0, puntoDisparo.position);
         lineRenderer.SetPosition(1, puntoFinal);
 
-        // Activar las burbujas
-        burbujas.transform.position = puntoDisparo.position;
-        burbujas.transform.rotation = puntoDisparo.rotation;
-        burbujas.Play();
-        StartCoroutine(DetenerBurbujas());
-
         tiempoRestante = duracionRayo;
     }
-    IEnumerator DetenerBurbujas()
-{
-    yield return new WaitForSeconds(duracionBurbujas);
-
-    burbujas.Stop(
-        true,
-        ParticleSystemStopBehavior.StopEmitting
-    );
-}
 }

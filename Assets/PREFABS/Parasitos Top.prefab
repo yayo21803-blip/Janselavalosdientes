@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &2415586885584429136
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 282bea1a99c5bcf42a32822345dc5621, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.038
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 282bea1a99c5bcf42a32822345dc5621, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.83
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 282bea1a99c5bcf42a32822345dc5621, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -10.067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 282bea1a99c5bcf42a32822345dc5621, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000019470718
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 282bea1a99c5bcf42a32822345dc5621, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -4.2554613e-15
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 282bea1a99c5bcf42a32822345dc5621, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.000000021855694
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 282bea1a99c5bcf42a32822345dc5621, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 282bea1a99c5bcf42a32822345dc5621, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 282bea1a99c5bcf42a32822345dc5621, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 282bea1a99c5bcf42a32822345dc5621, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 282bea1a99c5bcf42a32822345dc5621, type: 3}
+      propertyPath: m_Name
+      value: Parasitos Top
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 282bea1a99c5bcf42a32822345dc5621, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5423463278281137791}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 282bea1a99c5bcf42a32822345dc5621, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8152804169169919449}
+  m_SourcePrefab: {fileID: 100100000, guid: 282bea1a99c5bcf42a32822345dc5621, type: 3}
+--- !u!1 &3261884487425268993 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 282bea1a99c5bcf42a32822345dc5621, type: 3}
+  m_PrefabInstance: {fileID: 2415586885584429136}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &5423463278281137791
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3261884487425268993}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.0023251409, y: 0.002510617, z: 0.0001500407}
+  m_Center: {x: 6.867256e-33, y: -0.00009273813, z: 0.00007502035}
+--- !u!114 &8152804169169919449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3261884487425268993}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4eab78ec36eab84a9b419c3ad4cf874, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemigos
+  distancia: 0.2
+  velocidad: 0.5
+  tiempoAntesDeRegreso: 3

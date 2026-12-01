@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
@@ -15,6 +16,8 @@ public class GameManager : MonoBehaviour
     private InputAction pauseAction;
 
     private bool estaPausado = false;
+
+    [SerializeField] private float tiempoAntesDeEmpezar = 3f;
 
     void Awake()
     {
@@ -37,8 +40,10 @@ public class GameManager : MonoBehaviour
     {
         if (miCanvas != null)
             miCanvas.SetActive(false);
+
         Time.timeScale = 1f;
-        EmpezarJuego?.Invoke();
+
+        StartCoroutine(IniciarJuegoConRetraso());
     }
 
     private void OnPausePressed(InputAction.CallbackContext context)
@@ -79,5 +84,11 @@ public class GameManager : MonoBehaviour
     public void Salir()
     {
         Application.Quit();
+    }
+    IEnumerator IniciarJuegoConRetraso()
+    {
+        yield return new WaitForSeconds(tiempoAntesDeEmpezar);
+
+        EmpezarJuego?.Invoke();
     }
 }

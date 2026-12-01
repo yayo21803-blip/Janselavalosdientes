@@ -48,6 +48,7 @@ public class Enemigos : MonoBehaviour
 
     void Despawn()
     {
+        PlayerLives.Instance.PerderVida();
         Destroy(gameObject);
     }
 }
