@@ -14,14 +14,19 @@ public class GameManager : MonoBehaviour
     [Header("Configuración de Entrada")]
     public InputActionAsset inputActions;
     private InputAction pauseAction;
+    private InputActionMap gameplayMap;   // ← NUEVO
 
     private bool estaPausado = false;
 
     [SerializeField] private float tiempoAntesDeEmpezar = 3f;
 
+    [Header("Referencias del juego")]
+    [SerializeField] private RaycastDestroy scriptPistola;
+
     void Awake()
     {
         pauseAction = inputActions.FindActionMap("UI").FindAction("Pause");
+        gameplayMap = inputActions.FindActionMap("Player");   // ← NUEVO
     }
 
     void OnEnable()
@@ -63,7 +68,14 @@ public class GameManager : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
+        if (scriptPistola != null)
+            scriptPistola.enabled = false;
+        if (gameplayMap != null)
+            gameplayMap.Disable();
+
         CambioPausa?.Invoke(true);
+
+        Debug.Log("UI Map enabled: " + inputActions.FindActionMap("UI").enabled);
     }
 
     public void Reanudar()
@@ -72,12 +84,19 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
         estaPausado = false;
 
+        if (scriptPistola != null)
+        scriptPistola.enabled = true;
+        if (gameplayMap != null)
+            gameplayMap.Enable();
+
         CambioPausa?.Invoke(false);
     }
 
     public void Menu(string Menú)
     {
         Time.timeScale = 1f;
+        // Por seguridad, reactiva gameplay al salir de la escena
+        if (gameplayMap != null) gameplayMap.Enable();
         SceneManager.LoadScene(0);
     }
 
@@ -85,10 +104,10 @@ public class GameManager : MonoBehaviour
     {
         Application.Quit();
     }
+
     IEnumerator IniciarJuegoConRetraso()
     {
         yield return new WaitForSeconds(tiempoAntesDeEmpezar);
-
         EmpezarJuego?.Invoke();
     }
 }

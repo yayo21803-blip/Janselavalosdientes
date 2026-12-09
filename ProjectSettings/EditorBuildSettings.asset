@@ -15,6 +15,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Ajustes.unity
     guid: 1ebb445fdf22c704fab30cb9dc0c9114
   m_configObjects:
+    com.unity.input.settings: {fileID: 11400000, guid: 20a1831c7dd03db43983147c1c28a9aa, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: b96d549ac8734d94a8a1156701c83865, type: 2}
     com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 4ed87917ad0b63843b821f4d9eeafcf9, type: 2}

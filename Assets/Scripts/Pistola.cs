@@ -16,20 +16,19 @@ public class RaycastDestroy : MonoBehaviour
     [Header("Sonido de burbujas")]
     [SerializeField] private AudioSource sonidoBurbujas;
 
+    [Header("Configuración de Entrada")]
+    [SerializeField] private InputActionAsset inputActions;
+
     private InputAction disparar;
     private float tiempoRestante = 0f;
 
     void Awake()
     {
         burbujas.Stop();
-
         sonidoBurbujas.Stop();
         sonidoBurbujas.loop = true;
 
-        disparar = new InputAction(type: InputActionType.Button);
-
-        disparar.AddBinding("<Mouse>/leftButton");
-        disparar.AddBinding("<Gamepad>/rightTrigger");
+        disparar = inputActions.FindActionMap("Player").FindAction("Attack");
     }
 
     void OnEnable()

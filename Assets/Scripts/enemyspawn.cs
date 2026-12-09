@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using System.Collections;
 using Random = UnityEngine.Random;
@@ -7,7 +6,7 @@ public class enemyspawn : MonoBehaviour
 
 {
     [Header("INTERFAZ DE RONDAS")]
-    [SerializeField] private float retrasoEnemigos = 1f;
+    //[SerializeField] private float retrasoEnemigos = 1f;
     [SerializeField] private GameObject roundImage;
     [SerializeField] private TMPro.TextMeshProUGUI roundText;
 
