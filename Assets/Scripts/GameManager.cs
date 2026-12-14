@@ -23,6 +23,8 @@ public class GameManager : MonoBehaviour
     [Header("Referencias del juego")]
     [SerializeField] private RaycastDestroy scriptPistola;
 
+    private InputActionMap uiMap;
+
     void Awake()
     {
         pauseAction = inputActions.FindActionMap("UI").FindAction("Pause");
@@ -65,17 +67,13 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0f;
         estaPausado = true;
 
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-
         if (scriptPistola != null)
             scriptPistola.enabled = false;
         if (gameplayMap != null)
             gameplayMap.Disable();
 
-        CambioPausa?.Invoke(true);
-
-        Debug.Log("UI Map enabled: " + inputActions.FindActionMap("UI").enabled);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
     public void Reanudar()
