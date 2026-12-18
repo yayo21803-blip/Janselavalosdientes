@@ -28,7 +28,10 @@ public class GameManager : MonoBehaviour
     void Awake()
     {
         pauseAction = inputActions.FindActionMap("UI").FindAction("Pause");
-        gameplayMap = inputActions.FindActionMap("Player");   // ← NUEVO
+
+        gameplayMap = inputActions.FindActionMap("Player");
+
+        uiMap = inputActions.FindActionMap("UI");
     }
 
     void OnEnable()
@@ -69,8 +72,12 @@ public class GameManager : MonoBehaviour
 
         if (scriptPistola != null)
             scriptPistola.enabled = false;
+
         if (gameplayMap != null)
             gameplayMap.Disable();
+
+        if (uiMap != null)
+            uiMap.Enable();
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
